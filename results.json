@@ -1,0 +1,278 @@
+{
+  "data": "synthetic; generated from arud templates, no real verses",
+  "lexicon_sizes": {
+    "train": {
+      "short": 45,
+      "long": 1061,
+      "flexible": 62
+    },
+    "heldout": {
+      "short": 24,
+      "long": 572,
+      "flexible": 33
+    }
+  },
+  "split": {
+    "train_verses": 5000,
+    "dev_verses": 500,
+    "test_verses": 2000,
+    "heldout": "test/dev syllable forms disjoint from train"
+  },
+  "generation_params": {
+    "licence_long_to_short": 0.1,
+    "licence_short_to_long": 0.03,
+    "flexible_rate": 0.14,
+    "noise_rate": 0.1
+  },
+  "training_weight_accuracy_by_epoch": [
+    0.9357,
+    0.9359,
+    0.936,
+    0.9363,
+    0.9366,
+    0.9364,
+    0.9348,
+    0.9355
+  ],
+  "dev_meter_accuracy_tuned": 0.974,
+  "licence_penalties": {
+    "template_L_surface_S": 0.0,
+    "template_S_surface_L": 0.0
+  },
+  "decoder_temperature": 32.0,
+  "test": {
+    "meter_accuracy": 0.975,
+    "meter_macro_f1": 0.9745178532935372,
+    "weight_accuracy": 0.9552534369168666,
+    "weight_macro_f1": 0.9531689606260216,
+    "exact_verse_scansion": 0.5685,
+    "foot_boundary": {
+      "precision": 0.993022778575826,
+      "recall": 0.9928190398030365,
+      "f1": 0.9929208987380732
+    }
+  },
+  "baselines": {
+    "majority_meter": "ramal",
+    "majority_meter_accuracy": 0.08,
+    "nearest_template_meter_accuracy": 0.8315,
+    "nearest_template_meter_macro_f1": 0.8310673556585327,
+    "heuristic_weight_accuracy": 0.9342320728131307,
+    "heuristic_weight_macro_f1": 0.9308930611630767
+  },
+  "per_meter": {
+    "hazaj": {
+      "precision": 0.9867,
+      "recall": 0.9801,
+      "f1": 0.9834,
+      "support": 151
+    },
+    "ramal": {
+      "precision": 0.8922,
+      "recall": 0.9313,
+      "f1": 0.9113,
+      "support": 160
+    },
+    "rajaz": {
+      "precision": 0.9753,
+      "recall": 0.9875,
+      "f1": 0.9814,
+      "support": 160
+    },
+    "mutaqarib": {
+      "precision": 0.9641,
+      "recall": 0.9583,
+      "f1": 0.9612,
+      "support": 168
+    },
+    "khafif": {
+      "precision": 0.9097,
+      "recall": 0.8704,
+      "f1": 0.8896,
+      "support": 162
+    },
+    "kamil": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 173
+    },
+    "tawil": {
+      "precision": 0.9945,
+      "recall": 1.0,
+      "f1": 0.9972,
+      "support": 181
+    },
+    "basit": {
+      "precision": 0.9946,
+      "recall": 0.9737,
+      "f1": 0.984,
+      "support": 190
+    },
+    "madid": {
+      "precision": 0.9779,
+      "recall": 0.9944,
+      "f1": 0.9861,
+      "support": 178
+    },
+    "wafir": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 167
+    },
+    "sari": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 153
+    },
+    "muzari": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 157
+    }
+  },
+  "error_analysis": {
+    "top_confusions": [
+      {
+        "gold": "khafif",
+        "predicted": "ramal",
+        "count": 14
+      },
+      {
+        "gold": "ramal",
+        "predicted": "khafif",
+        "count": 9
+      },
+      {
+        "gold": "khafif",
+        "predicted": "mutaqarib",
+        "count": 5
+      },
+      {
+        "gold": "basit",
+        "predicted": "madid",
+        "count": 4
+      },
+      {
+        "gold": "mutaqarib",
+        "predicted": "khafif",
+        "count": 3
+      }
+    ],
+    "flexible_syllables": {
+      "with": {
+        "n_syllables": 3630,
+        "weight_accuracy": 0.7005509641873279
+      },
+      "without": {
+        "n_syllables": 22629,
+        "weight_accuracy": 0.9961111847629148
+      }
+    },
+    "licence_syllables": {
+      "with": {
+        "n_syllables": 1998,
+        "weight_accuracy": 0.9004004004004004
+      },
+      "without": {
+        "n_syllables": 24261,
+        "weight_accuracy": 0.9597708256048803
+      }
+    },
+    "noised_syllables": {
+      "with": {
+        "n_syllables": 698,
+        "weight_accuracy": 0.8739255014326648
+      },
+      "without": {
+        "n_syllables": 25561,
+        "weight_accuracy": 0.9574742772192011
+      }
+    },
+    "worst_meters_by_f1": [
+      {
+        "meter": "khafif",
+        "f1": 0.8896,
+        "support": 162
+      },
+      {
+        "meter": "ramal",
+        "f1": 0.9113,
+        "support": 160
+      },
+      {
+        "meter": "mutaqarib",
+        "f1": 0.9612,
+        "support": 168
+      },
+      {
+        "meter": "rajaz",
+        "f1": 0.9814,
+        "support": 160
+      }
+    ]
+  },
+  "robustness_licence": [
+    {
+      "licence_long_to_short": 0.0,
+      "meter_accuracy": 0.9975,
+      "weight_accuracy": 0.9641975308641976
+    },
+    {
+      "licence_long_to_short": 0.05,
+      "meter_accuracy": 0.99,
+      "weight_accuracy": 0.9585571757482733
+    },
+    {
+      "licence_long_to_short": 0.1,
+      "meter_accuracy": 0.97625,
+      "weight_accuracy": 0.9513337795200306
+    },
+    {
+      "licence_long_to_short": 0.15,
+      "meter_accuracy": 0.9475,
+      "weight_accuracy": 0.9473433631689202
+    },
+    {
+      "licence_long_to_short": 0.2,
+      "meter_accuracy": 0.9325,
+      "weight_accuracy": 0.9427491733585263
+    },
+    {
+      "licence_long_to_short": 0.3,
+      "meter_accuracy": 0.87125,
+      "weight_accuracy": 0.9368129241946277
+    }
+  ],
+  "robustness_noise": [
+    {
+      "noise_rate": 0.0,
+      "meter_accuracy": 0.97,
+      "weight_accuracy": 0.9557751343054489
+    },
+    {
+      "noise_rate": 0.1,
+      "meter_accuracy": 0.96875,
+      "weight_accuracy": 0.9524174980813507
+    },
+    {
+      "noise_rate": 0.2,
+      "meter_accuracy": 0.97,
+      "weight_accuracy": 0.9495395241749808
+    },
+    {
+      "noise_rate": 0.35,
+      "meter_accuracy": 0.97125,
+      "weight_accuracy": 0.9442632386799693
+    },
+    {
+      "noise_rate": 0.5,
+      "meter_accuracy": 0.97,
+      "weight_accuracy": 0.9407137375287797
+    }
+  ],
+  "runtime_seconds": 67.3
+}
